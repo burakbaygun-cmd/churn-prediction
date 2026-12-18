@@ -46,7 +46,7 @@ Histogram, boxplot ve korelasyon matrisi ile değişkenler incelenmiştir. Öne 
 - Alman müşterilerin terk oranı %32 ile Fransa (%16) ve İspanya'ya (%17) kıyasla belirgin biçimde yüksektir.
 - 3 veya 4 ürüne sahip müşterilerin neredeyse tamamı churn olmuştur (%82–%100).
 - Hesap bakiyesi sıfır olan müşteriler görece daha az terk etmiştir.
-- Kredi skoru 405'in altında olan 20 müşterinin tamamı churn olmuştur.
+- Kredi skoru 405'in altında olan 21 müşterinin tamamı churn olmuştur.
 
 ### Türetilmiş Değişkenler
 
@@ -74,15 +74,17 @@ Random Forest, Gradient Boosting ve LightGBM modelleri 10 katlı çapraz doğrul
 
 ## Sonuçlar
 
-| Model | CV Doğruluk | Test Doğruluk |
-|---|---|---|
-| Random Forest (SMOTE öncesi) | ~%85.5 | %84.9 |
-| Gradient Boosting (SMOTE öncesi) | ~%86.3 | %85.3 |
-| LightGBM (SMOTE öncesi) | ~%85.8 | %85.8 |
-| **Random Forest + SMOTE** | **%89.24** | **%89.39** |
-| **LightGBM + SMOTE** | **%89.47** | **%89.45** |
+| Model | CV Doğruluk | Test Doğruluk | Churn Recall (Test) |
+|---|---|---|---|
+| Random Forest | %85.3 | %84.6 | %42 |
+| Gradient Boosting | %86.3 | %85.3 | %43 |
+| LightGBM | %85.8 | **%85.8** | %47 |
+| Random Forest + SMOTE | %90.2* | %82.0 | %54 |
+| **LightGBM + SMOTE** | %89.2* | %84.7 | **%55** |
 
-En iyi sonuç **LightGBM + SMOTE** kombinasyonuyla elde edilmiştir.
+\* SMOTE uygulanmış eğitim verisi üzerinde hesaplandığı için iyimserdir; gerçek performans için test sütunu esas alınmalıdır.
+
+**LightGBM + SMOTE**, ayrılan müşterileri en yüksek oranda yakaladığı için tercih edilmiştir. Test doğruluğu, SMOTE'suz LightGBM'e göre yaklaşık 1 puan düşükken churn recall %47'den %55'e çıkmaktadır.
 
 En belirleyici değişkenler `Age`, `NumOfProducts`, `EstimatedSalary`, `Tenure/Age`, `ES/Tenure` ve `Geography_Germany` olarak öne çıkmıştır.
 
